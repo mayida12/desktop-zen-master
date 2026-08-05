@@ -1,12 +1,16 @@
-import { useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { MenuBar } from "@/components/desktop/menu-bar";
-import { Dock, type DockApp } from "@/components/desktop/dock";
+import { Dock } from "@/components/desktop/dock";
 import { DesktopHero } from "@/components/desktop/desktop-hero";
 import { FinderWindow } from "@/components/desktop/finder-window";
 import { TerminalWindow } from "@/components/desktop/terminal-window";
 import { ResumeWindow } from "@/components/desktop/resume-window";
-import { AnimatePresence } from "motion/react";
+import {
+  WindowHost,
+  WindowManagerProvider,
+  useWindowManager,
+} from "@/components/desktop/window-manager";
+import { AnimatePresence, motion } from "motion/react";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -31,9 +35,49 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-function Index() {
-  const [app, setApp] = useState<DockApp>("finder");
+const windowContent = {
+  finder: FinderWindow,
+  terminal: TerminalWindow,
+  resume: ResumeWindow,
+} as const;
 
+/**
+ * Renders every open window, stacked by z-order, each draggable within the
+ * stage. A maximized window pins to the stage bounds and ignores its offset.
+ */
+function WindowStage() {
+  const { order, windows } = useWindowManager();
+
+  return (
+    <div className="relative min-h-[min(70vh,640px)]">
+      <AnimatePresence initial={false}>
+        {order.map((id) => {
+          const state = windows[id];
+          const Content = windowContent[id];
+
+          return (
+            <motion.div
+              key={id}
+              className="absolute inset-0"
+              style={{ zIndex: state.z }}
+              animate={{
+                x: state.maximized ? 0 : state.x,
+                y: state.maximized ? 0 : state.y,
+              }}
+              transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+            >
+              <WindowHost id={id}>
+                <Content />
+              </WindowHost>
+            </motion.div>
+          );
+        })}
+      </AnimatePresence>
+    </div>
+  );
+}
+
+function Desktop() {
   return (
     <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
       {/* wallpaper glow */}
@@ -46,14 +90,10 @@ function Index() {
 
       <main className="relative mx-auto grid max-w-[110rem] gap-8 px-4 pb-20 pt-20 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-center lg:gap-12 lg:px-10 lg:pr-24">
         <DesktopHero />
-        <AnimatePresence mode="wait" initial={false}>
-          {app === "finder" && <FinderWindow key="finder" />}
-          {app === "terminal" && <TerminalWindow key="terminal" />}
-          {app === "resume" && <ResumeWindow key="resume" />}
-        </AnimatePresence>
+        <WindowStage />
       </main>
 
-      <Dock active={app} onSelect={setApp} />
+      <Dock />
 
       <footer className="fixed inset-x-0 bottom-0 px-4 py-3 font-mono text-[11px] text-muted-foreground lg:px-10">
         <a href="mailto:hello@mayida.dev" className="hover:text-foreground">
@@ -69,5 +109,13 @@ function Index() {
         </a>
       </footer>
     </div>
+  );
+}
+
+function Index() {
+  return (
+    <WindowManagerProvider>
+      <Desktop />
+    </WindowManagerProvider>
   );
 }
