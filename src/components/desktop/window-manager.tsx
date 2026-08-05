@@ -46,7 +46,7 @@ function initialWindows(): Record<DockApp, WindowState> {
     (acc, id, i) => {
       acc[id] = {
         id,
-        open: id === "finder",
+        open: false,
         minimized: false,
         maximized: false,
         z: i + 1,
