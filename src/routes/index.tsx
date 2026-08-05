@@ -5,6 +5,7 @@ import { DesktopHero } from "@/components/desktop/desktop-hero";
 import { FinderWindow } from "@/components/desktop/finder-window";
 import { TerminalWindow } from "@/components/desktop/terminal-window";
 import { ResumeWindow } from "@/components/desktop/resume-window";
+import { Projects } from "@/components/sections/projects";
 import {
   WindowHost,
   WindowManagerProvider,
@@ -120,6 +121,7 @@ function Index() {
   return (
     <WindowManagerProvider>
       <Desktop />
+      <Projects />
     </WindowManagerProvider>
   );
 }
