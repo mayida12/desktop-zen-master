@@ -1,5 +1,12 @@
 import { useEffect, useState } from "react";
 import { Github, Linkedin, Mail, Search } from "lucide-react";
+import { useWindowManager } from "./window-manager";
+
+const appLabels = {
+  finder: "Finder",
+  terminal: "Terminal",
+  resume: "Resume",
+} as const;
 
 const links = [
   { label: "Email", href: "mailto:hello@mayida.dev", icon: Mail },
