@@ -29,15 +29,20 @@ function useClock() {
 
 export function MenuBar() {
   const now = useClock();
+  const { focused } = useWindowManager();
+  const activeApp = focused ? appLabels[focused] : null;
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 h-9 border-b border-border/70 bg-surface/60 backdrop-blur-xl">
       <div className="flex h-full items-center justify-between px-3 text-xs">
         <div className="flex items-center gap-3">
           <span className="size-3.5 rounded-[4px] bg-primary" aria-hidden />
-          <span className="font-medium tracking-tight">Finder</span>
-          <span className="hidden text-muted-foreground sm:inline">Mayida</span>
+          <span className="font-medium tracking-tight">{activeApp ?? "Finder"}</span>
+          <span className="hidden text-muted-foreground sm:inline">
+            {activeApp ?? "Mayida"}
+          </span>
         </div>
+
 
         <p className="font-mono text-muted-foreground" suppressHydrationWarning>
           {now
