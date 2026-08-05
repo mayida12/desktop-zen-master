@@ -37,10 +37,7 @@ export function MenuBar() {
       <div className="flex h-full items-center justify-between px-3 text-xs">
         <div className="flex items-center gap-3">
           <span className="size-3.5 rounded-[4px] bg-primary" aria-hidden />
-          <span className="font-medium tracking-tight">{activeApp ?? "Finder"}</span>
-          <span className="hidden text-muted-foreground sm:inline">
-            {activeApp ?? "Mayida"}
-          </span>
+          <span className="font-medium tracking-tight">{activeApp ?? "Mayida"}</span>
         </div>
 
 
