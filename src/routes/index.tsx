@@ -59,9 +59,7 @@ function WindowStage() {
             <motion.div
               key={id}
               className={
-                state.maximized
-                  ? "fixed bottom-10 left-3 right-20 top-12 z-30"
-                  : "absolute inset-0"
+                state.maximized ? "fixed bottom-10 left-3 right-20 top-12 z-30" : "absolute inset-0"
               }
               style={{ zIndex: state.maximized ? 30 + state.z : state.z }}
               animate={{
@@ -83,12 +81,28 @@ function WindowStage() {
 
 function Desktop() {
   return (
-    <div className="relative min-h-screen overflow-hidden bg-background text-foreground">
-      {/* wallpaper glow */}
+    <div className="relative min-h-screen overflow-hidden text-foreground">
       <div
-        aria-hidden
-        className="pointer-events-none absolute -top-40 left-1/4 size-[45rem] rounded-full bg-[var(--glow)] blur-[140px]"
+        className="absolute inset-0 -z-20"
+        style={{
+          background: `
+      radial-gradient(
+        ellipse 140% 80% at 50% -15%,
+        rgba(180, 220, 255, 0.22) 0%,
+        rgba(240, 247, 255, 0.14) 35%,
+        rgba(255, 255, 255, 0) 70%
+      ),
+      #FFFFFF
+    `,
+        }}
       />
+
+      {/* Extra blur */}
+      <div className="pointer-events-none absolute -left-40 top-0 h-[500px] w-[500px] rounded-full bg-pink-300/30 blur-[160px]" />
+
+      <div className="pointer-events-none absolute right-0 top-0 h-[450px] w-[450px] rounded-full bg-sky-300/30 blur-[160px]" />
+
+      <div className="pointer-events-none absolute bottom-0 right-1/3 h-[450px] w-[450px] rounded-full bg-violet-300/25 blur-[170px]" />
 
       <MenuBar />
 

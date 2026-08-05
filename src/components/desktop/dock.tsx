@@ -1,31 +1,56 @@
-import { Folder, FileText, TerminalSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useWindowManager } from "./window-manager";
 
 export type DockApp = "terminal" | "resume" | "finder";
 
-const apps: { id: DockApp; label: string; icon: typeof Folder }[] = [
-  { id: "terminal", label: "Terminal", icon: TerminalSquare },
-  { id: "resume", label: "Resume", icon: FileText },
-  { id: "finder", label: "Finder", icon: Folder },
-];
+const apps = [
+  {
+    id: "terminal",
+    label: "Terminal",
+    image: "/icons/terminal.png",
+  },
+  {
+    id: "resume",
+    label: "Resume",
+    image: "/icons/resume.png",
+  },
+  {
+    id: "finder",
+    label: "Finder",
+    image: "/icons/finder.png",
+  },
+] as const;
 
-/**
- * Vertical dock, pinned to the right like the reference. Clicking an icon
- * opens, focuses, restores or minimizes that window (macOS dock behaviour).
- */
 export function Dock() {
   const { windows, focused, toggleFromDock } = useWindowManager();
 
   return (
     <nav
       aria-label="Applications"
-      className="fixed right-3 top-1/2 z-40 -translate-y-1/2 rounded-2xl border border-border bg-surface/70 p-2 backdrop-blur-xl"
+      className="
+        fixed
+        right-6
+        top-1/2
+        z-40
+        -translate-y-1/2
+
+        rounded-[34px]
+        border
+        border-white/40
+
+        bg-white
+        px-3
+        py-4
+
+        backdrop-blur-3xl
+        shadow-[0_20px_60px_rgba(150,170,220,0.18)]
+      "
     >
-      <ul className="flex flex-col gap-2">
-        {apps.map(({ id, label, icon: Icon }) => {
+      <ul className="flex flex-col gap-4">
+        {apps.map(({ id, label, image }) => {
           const state = windows[id];
           const isActive = focused === id;
+
           const title = !state.open
             ? `Open ${label}`
             : state.minimized
@@ -35,27 +60,61 @@ export function Dock() {
                 : `Focus ${label}`;
 
           return (
-            <li key={id} className="group relative">
+            <li key={id} className="group relative flex justify-center">
               <button
                 type="button"
                 onClick={() => toggleFromDock(id)}
                 aria-label={title}
                 aria-pressed={state.open}
                 className={cn(
-                  "grid size-11 place-items-center rounded-xl border border-border/60 bg-secondary/60 text-muted-foreground transition-all",
-                  "hover:-translate-x-0.5 hover:text-foreground",
-                  state.open && !state.minimized && "text-foreground",
-                  isActive && "border-primary/40 bg-primary/15 text-primary",
-                  state.minimized && "opacity-60",
+                  "relative transition-all duration-300",
+                  "hover:scale-110 active:scale-95",
+                  state.minimized && "opacity-50",
                 )}
               >
-                <Icon className="size-5" aria-hidden />
+                <img
+                  src={image}
+                  alt={label}
+                  draggable={false}
+                  className={cn(
+                    "h-14 w-14 object-contain select-none transition-transform duration-300",
+                    isActive && "scale-110",
+                  )}
+                />
               </button>
 
-              {/* macOS-style tooltip to the left of the dock */}
+              {/* Tooltip */}
               <span
                 role="tooltip"
-                className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-1/2 z-50 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-md border border-border bg-surface/95 px-2 py-1 font-mono text-[11px] text-foreground opacity-0 shadow-lg backdrop-blur-xl transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
+                className="
+                  pointer-events-none
+                  absolute
+                  right-[calc(100%+14px)]
+                  top-1/2
+                  -translate-y-1/2
+
+                  whitespace-nowrap
+                  rounded-xl
+
+                  bg-white/80
+                  px-3
+                  py-1.5
+
+                  text-xs
+                  font-medium
+                  text-[#444]
+
+                  opacity-0
+                  backdrop-blur-xl
+                  shadow-lg
+
+                  transition-all
+                  duration-200
+
+                  translate-x-2
+                  group-hover:translate-x-0
+                  group-hover:opacity-100
+                "
               >
                 {title}
               </span>
@@ -63,10 +122,11 @@ export function Dock() {
               {state.open && (
                 <span
                   className={cn(
-                    "absolute -right-1 top-1/2 size-1.5 -translate-y-1/2 rounded-full",
-                    state.minimized ? "bg-muted-foreground" : "bg-primary",
+                    "absolute -right-2 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full",
+                    state.minimized
+                      ? "bg-gray-300"
+                      : "bg-[#FF5A8A] shadow-[0_0_12px_rgba(255,90,138,.45)]",
                   )}
-                  aria-hidden
                 />
               )}
             </li>

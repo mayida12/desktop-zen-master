@@ -16,337 +16,174 @@ export type Project = {
   stack: string[];
   size: string;
   modified: string;
-  url?: string;
-  /** Detail view content. */
   tagline: string;
   status: "Active" | "Completed" | "Archived";
-  started: string;
-  duration: string;
   features: ProjectFeature[];
   tech: ProjectTech[];
+  github?: string;
+  live?: string;
 };
 
-/**
- * Single source of truth for the Finder window: the folder grid/list and the
- * project detail view all read from this array.
- */
 export const projects: Project[] = [
   {
-    id: "aurora-ui",
-    name: "Aurora UI",
-    kind: "Design system",
-    stack: ["React", "Tailwind", "Radix"],
-    size: "2.4 MB",
-    modified: "Jul 28, 2026",
-    tagline: "A themeable component library built on tokens, not hardcoded colors",
-    status: "Active",
-    started: "Jan 2026",
-    duration: "7 months",
-    features: [
-      {
-        icon: "🎨",
-        title: "Token-first theming",
-        description:
-          "Every color, radius and shadow is an oklch token, so dark and light modes come free.",
-      },
-      {
-        icon: "♿",
-        title: "Accessible primitives",
-        description:
-          "Built on Radix, keyboard-navigable by default, with focus states audited per component.",
-      },
-      {
-        icon: "📦",
-        title: "Tree-shakeable",
-        description: "Each component ships as its own entry point, keeping bundles small.",
-      },
-      {
-        icon: "📚",
-        title: "Living docs",
-        description: "Usage examples and prop tables generated straight from the source.",
-      },
+    id: "ship-routing-optimizer",
+    name: "Ship Routing Optimizer",
+    kind: "Full Stack Web App",
+    github: "https://github.com/mayida12/shiproutingapplication",
+    live: "https://github.com/mayida12/shiproutingapplication",
+    stack: [
+      "Next.js",
+      "React",
+      "TypeScript",
+      "Flask",
+      "Python",
+      "Leaflet",
     ],
-    tech: [
-      { name: "React", role: "UI Library" },
-      { name: "TypeScript", role: "Language" },
-      { name: "Tailwind", role: "Styling" },
-      { name: "Radix", role: "Primitives" },
-    ],
-  },
-  {
-    id: "ledgerly",
-    name: "Ledgerly",
-    kind: "Web app",
-    stack: ["React", "TypeScript", "Postgres"],
-    size: "8.1 MB",
-    modified: "Jul 12, 2026",
-    tagline: "Double-entry bookkeeping for freelancers, without the spreadsheet",
-    status: "Active",
-    started: "Sep 2025",
-    duration: "11 months",
-    features: [
-      {
-        icon: "🧾",
-        title: "Double-entry core",
-        description: "Every transaction balances, with an immutable audit trail per entry.",
-      },
-      {
-        icon: "🔁",
-        title: "Bank sync",
-        description: "Imports and reconciles statements, flagging duplicates automatically.",
-      },
-      {
-        icon: "📈",
-        title: "Live reports",
-        description: "P&L and cash-flow views recompute as entries land.",
-      },
-      {
-        icon: "🔐",
-        title: "Row-level security",
-        description: "Data isolation enforced in the database, not just the UI.",
-      },
-    ],
-    tech: [
-      { name: "React", role: "UI Library" },
-      { name: "TypeScript", role: "Language" },
-      { name: "PostgreSQL", role: "Relational Database" },
-      { name: "Docker", role: "Containerization" },
-    ],
-  },
-  {
-    id: "motion-lab",
-    name: "Motion Lab",
-    kind: "Playground",
-    stack: ["Framer Motion", "Vite"],
-    size: "1.2 MB",
-    modified: "Jun 30, 2026",
-    tagline: "A sandbox of interaction studies and reusable motion primitives",
-    status: "Active",
-    started: "Mar 2026",
-    duration: "5 months",
-    features: [
-      {
-        icon: "🎬",
-        title: "Spring presets",
-        description: "A tuned set of springs so timing stays consistent across projects.",
-      },
-      {
-        icon: "🪄",
-        title: "Shared layout studies",
-        description: "Experiments in layout animation between routes and modals.",
-      },
-      {
-        icon: "🧘",
-        title: "Reduced-motion aware",
-        description: "Every demo degrades gracefully when the OS asks for less motion.",
-      },
-      {
-        icon: "⚡",
-        title: "Instant HMR",
-        description: "Vite keeps the edit-to-feedback loop under a second.",
-      },
-    ],
-    tech: [
-      { name: "Motion", role: "Animation" },
-      { name: "React", role: "UI Library" },
-      { name: "Vite", role: "Build Tool" },
-    ],
-  },
-  {
-    id: "quietfeed",
-    name: "Quietfeed",
-    kind: "Reader",
-    stack: ["React", "RSS", "IndexedDB"],
-    size: "940 KB",
-    modified: "Jun 04, 2026",
-    tagline: "An offline-first RSS reader with no algorithm and no accounts",
+    size: "5.8 MB",
+    modified: "Aug 05, 2026",
+    tagline:
+      "An intelligent maritime routing platform that computes optimal sea routes using Dijkstra's algorithm and real-world environmental datasets.",
     status: "Completed",
-    started: "Feb 2026",
-    duration: "4 months",
     features: [
       {
-        icon: "📴",
-        title: "Offline first",
-        description: "Articles cached in IndexedDB stay readable with no connection.",
+        icon: "🌊",
+        title: "Smart Route Optimization",
+        description:
+          "Computed optimal maritime routes using Dijkstra's algorithm on navigable ocean grids.",
       },
       {
-        icon: "🧹",
-        title: "Reader mode",
-        description: "Strips trackers and clutter down to text and images.",
+        icon: "🗺️",
+        title: "Interactive Map Visualization",
+        description:
+          "Built dynamic port selection, animated route playback, weather overlays, and interactive map controls using Leaflet.",
       },
       {
-        icon: "🗂️",
-        title: "Chronological only",
-        description: "Feeds render in time order — no ranking, no infinite scroll.",
+        icon: "🌦️",
+        title: "Environmental Data Processing",
+        description:
+          "Processed NetCDF datasets including wave height, wind speed, sea temperature, salinity, and ocean currents.",
       },
       {
-        icon: "⌨️",
-        title: "Keyboard driven",
-        description: "Navigate, read and archive without touching the mouse.",
+        icon: "⚙️",
+        title: "Flask Routing Engine",
+        description:
+          "Designed a weighted graph backend that efficiently performs shortest-path computation for maritime navigation.",
       },
     ],
     tech: [
+      { name: "Next.js", role: "Frontend Framework" },
       { name: "React", role: "UI Library" },
-      { name: "IndexedDB", role: "Local Storage" },
       { name: "TypeScript", role: "Language" },
+      { name: "Flask", role: "Backend API" },
+      { name: "Python", role: "Routing Engine" },
+      { name: "Leaflet", role: "Interactive Maps" },
     ],
   },
+
   {
-    id: "typeset",
-    name: "Typeset",
-    kind: "CLI",
-    stack: ["Node", "TypeScript"],
-    size: "310 KB",
-    modified: "May 22, 2026",
-    tagline: "A command-line typographic scale and font pairing generator",
+    id: "mind-nurture",
+    name: "Mind Nurture",
+    github: "https://github.com/mayida12/mind-nurture",
+    live: "https://github.com/mayida12/mind-nurture",
+    kind: "Full Stack Web App",
+    stack: [
+      "React",
+      "JavaScript",
+      "MongoDB",
+      "HTML",
+      "CSS",
+      "Bootstrap",
+    ],
+    size: "6.3 MB",
+    modified: "Aug 05, 2026",
+    tagline:
+      "A mental wellness platform featuring AI-powered conversations, journaling, habit tracking, and personalized wellness tools.",
     status: "Completed",
-    started: "Apr 2026",
-    duration: "2 months",
     features: [
       {
-        icon: "📐",
-        title: "Modular scales",
-        description: "Generates fluid type scales as ready-to-paste CSS custom properties.",
+        icon: "🧠",
+        title: "Mental Wellness Platform",
+        description:
+          "Developed authentication, journaling, habit tracking, profile management, and wellness modules.",
       },
       {
-        icon: "🔤",
-        title: "Pairing suggestions",
-        description: "Suggests display/body pairs with matching x-heights.",
+        icon: "🤖",
+        title: "AI Wellness Assistant",
+        description:
+          "Integrated a Llama-2 conversational assistant using Hugging Face models for contextual guidance.",
+      },
+      {
+        icon: "📡",
+        title: "REST API Integration",
+        description:
+          "Connected React frontend with MongoDB-backed APIs for persistent user data.",
       },
       {
         icon: "🧩",
-        title: "Framework output",
-        description: "Emits Tailwind theme blocks or plain CSS on request.",
-      },
-      {
-        icon: "🚀",
-        title: "Zero config",
-        description: "One command, sensible defaults, no config file needed.",
+        title: "Reusable Component Architecture",
+        description:
+          "Designed modular React components for maintainability, scalability, and responsive layouts.",
       },
     ],
     tech: [
-      { name: "Node.js", role: "Runtime" },
-      { name: "TypeScript", role: "Language" },
+      { name: "React", role: "Frontend" },
+      { name: "JavaScript", role: "Language" },
+      { name: "MongoDB", role: "Database" },
+      { name: "HTML", role: "Markup" },
+      { name: "CSS", role: "Styling" },
+      { name: "Bootstrap", role: "UI Framework" },
     ],
   },
+
   {
-    id: "shiptrack",
-    name: "Shiptrack",
-    kind: "Dashboard",
-    stack: ["React", "Charts", "Realtime"],
-    size: "5.6 MB",
-    modified: "Apr 18, 2026",
-    tagline: "Realtime deployment and delivery dashboard for small teams",
+    id: "linux-shell",
+    name: "Custom Linux Shell",
+    kind: "Systems Programming",
+    github: "https://github.com/mayida12/os_project",
+    live: "https://github.com/mayida12/os_project",
+    stack: ["C", "Linux", "System Calls"],
+    size: "1.9 MB",
+    modified: "Aug 05, 2026",
+    tagline:
+      "A Unix-like shell built from scratch supporting command execution, pipes, process management, and built-in commands.",
     status: "Completed",
-    started: "Oct 2025",
-    duration: "6 months",
     features: [
       {
-        icon: "📡",
-        title: "Realtime streams",
-        description: "Websocket updates push build and deploy state as it changes.",
+        icon: "💻",
+        title: "Unix Command Execution",
+        description:
+          "Implemented execution of external commands along with built-in shell commands.",
       },
       {
-        icon: "📊",
-        title: "Lead-time charts",
-        description: "Visualises cycle time and failure rate over rolling windows.",
+        icon: "🔀",
+        title: "Pipes & Process Control",
+        description:
+          "Developed pipe handling and process management using fork(), execvp(), wait(), and pipe().",
       },
       {
-        icon: "🔔",
-        title: "Smart alerts",
-        description: "Notifies only on state transitions that need a human.",
+        icon: "📂",
+        title: "Directory Navigation",
+        description:
+          "Supported working directory changes, command parsing, and shell navigation features.",
       },
       {
-        icon: "🧵",
-        title: "Log tailing",
-        description: "Streams job logs inline without leaving the dashboard.",
+        icon: "⚡",
+        title: "Operating Systems Concepts",
+        description:
+          "Strengthened understanding of Linux system programming, memory management, scheduling, and IPC.",
       },
     ],
     tech: [
-      { name: "React", role: "UI Library" },
-      { name: "WebSockets", role: "Realtime Transport" },
-      { name: "PostgreSQL", role: "Relational Database" },
-    ],
-  },
-  {
-    id: "notekit",
-    name: "Notekit",
-    kind: "Editor",
-    stack: ["React", "Tiptap"],
-    size: "3.0 MB",
-    modified: "Mar 09, 2026",
-    tagline: "A markdown-native note editor with local-first sync",
-    status: "Archived",
-    started: "Jun 2025",
-    duration: "9 months",
-    features: [
-      {
-        icon: "✍️",
-        title: "Markdown native",
-        description: "Files stay plain markdown on disk — no proprietary format.",
-      },
-      {
-        icon: "🔗",
-        title: "Backlinks",
-        description: "Wiki-style links build a graph of notes as you write.",
-      },
-      {
-        icon: "🧠",
-        title: "Command palette",
-        description: "Every action reachable from one fuzzy-search palette.",
-      },
-      {
-        icon: "☁️",
-        title: "Local-first sync",
-        description: "Edits merge conflict-free across devices via CRDTs.",
-      },
-    ],
-    tech: [
-      { name: "React", role: "UI Library" },
-      { name: "Tiptap", role: "Editor Framework" },
-      { name: "TypeScript", role: "Language" },
-    ],
-  },
-  {
-    id: "palette",
-    name: "Palette",
-    kind: "Tool",
-    stack: ["OKLCH", "Canvas"],
-    size: "620 KB",
-    modified: "Feb 14, 2026",
-    tagline: "Perceptually even color ramps generated in OKLCH",
-    status: "Completed",
-    started: "Dec 2025",
-    duration: "3 months",
-    features: [
-      {
-        icon: "🌈",
-        title: "OKLCH ramps",
-        description: "Builds ramps with even perceived lightness steps, not naive HSL math.",
-      },
-      {
-        icon: "🔍",
-        title: "Contrast checks",
-        description: "Flags pairs that fail WCAG as you tune the ramp.",
-      },
-      {
-        icon: "🖼️",
-        title: "Extract from image",
-        description: "Samples a palette from any dropped image on canvas.",
-      },
-      {
-        icon: "📤",
-        title: "Token export",
-        description: "Exports directly as CSS variables or Tailwind theme tokens.",
-      },
-    ],
-    tech: [
-      { name: "Canvas API", role: "Rendering" },
-      { name: "OKLCH", role: "Color Space" },
-      { name: "TypeScript", role: "Language" },
+      { name: "C", role: "Programming Language" },
+      { name: "Linux", role: "Operating System" },
+      { name: "System Calls", role: "Process Management" },
+      { name: "fork()", role: "Process Creation" },
+      { name: "execvp()", role: "Command Execution" },
+      { name: "pipe()", role: "Inter-Process Communication" },
     ],
   },
 ];
+
 
 export function getProject(id: string) {
   return projects.find((p) => p.id === id);

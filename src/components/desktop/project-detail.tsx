@@ -1,5 +1,5 @@
-import { Calendar, Clock, CircleDot } from "lucide-react";
 import type { Project } from "@/data/projects";
+import { Github, ExternalLink } from "lucide-react";
 
 const statusStyles: Record<Project["status"], string> = {
   Active: "border-primary/40 bg-primary/10 text-primary",
@@ -26,26 +26,37 @@ export function ProjectDetail({ project }: { project: Project }) {
         <p className="label-mono shrink-0 text-[11px] text-muted-foreground">{project.kind}</p>
       </header>
 
-      <section className="border-b border-border py-6">
-        <h3 className="label-mono text-[11px] text-muted-foreground">Project timeline</h3>
-        <dl className="mt-3 grid gap-3 sm:grid-cols-3">
-          {(
-            [
-              [Calendar, "Started", project.started],
-              [Clock, "Duration", project.duration],
-              [CircleDot, "Status", project.status],
-            ] as const
-          ).map(([Icon, label, value]) => (
-            <div key={label} className="rounded-lg border border-border bg-background/40 p-3">
-              <dt className="flex items-center gap-1.5 font-mono text-[11px] text-muted-foreground">
-                <Icon className="size-3.5" aria-hidden />
-                {label}
-              </dt>
-              <dd className="mt-1 text-sm text-foreground">{value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
+      {project.github && (
+        <section className="border-t border-border py-3">
+          <h3 className="label-mono text-[11px] text-muted-foreground">Links</h3>
+
+          <div className="mt-3 flex flex-wrap gap-3">
+            {project.github && (
+              <a
+                href={project.github}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-background/40 px-4 py-2 text-sm transition-colors hover:bg-secondary"
+              >
+                <Github className="size-4" />
+                GitHub Repository
+              </a>
+            )}
+
+            {project.live && (
+              <a
+                href={project.live}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg border border-border bg-background/40 px-4 py-2 text-sm transition-colors hover:bg-secondary"
+              >
+                <ExternalLink className="size-4" />
+                Live Demo
+              </a>
+            )}
+          </div>
+        </section>
+      )}
 
       <section className="border-b border-border py-6">
         <h3 className="label-mono text-[11px] text-muted-foreground">Key features</h3>
