@@ -136,7 +136,7 @@ export function WindowManagerProvider({ children }: { children: ReactNode }) {
     return {
       windows,
       order,
-      focused: order.length ? order[order.length - 1] : null,
+      focused: order.length > 0 ? (order[order.length - 1] as DockApp) : null,
       open,
       close,
       minimize,
