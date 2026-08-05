@@ -6,24 +6,36 @@ import { WindowFrame } from "./window-frame";
 type Line = { command: string; output: string[] };
 
 const session: Line[] = [
-  { command: "whoami", output: ["mayida — frontend engineer, Bengaluru"] },
   {
-    command: "cat stack.txt",
+    command: "whoami",
+    output: ["mayida - software developer", "building modern web applications"],
+  },
+  {
+    command: "cat skills.txt",
     output: [
-      "React 19 · TypeScript · Vite",
-      "Tailwind CSS v4 · Motion · Radix",
-      "TanStack Router / Query · Postgres",
+      "Languages: C++, Python, JavaScript, TypeScript, SQL",
+      "CS: Data Structures & Algorithms, OOPs, Operating Systems",
+      "DBMS, Computer Networks",
+      "Frontend: React.js, Next.js, HTML5, CSS3",
+      "Tailwind CSS, Bootstrap, Redux.js",
+      "Leaflet, Three.js",
+      "Databases: MySQL, MongoDB",
+      "Tools: Git, GitHub, Bitbucket, Linux",
+      "Jenkins, Postman, Jira",
+      "Software Engineering: REST APIs, Agile (Scrum)",
+      "SDLC, CI/CD, Test Automation",
+      "Debugging, Technical Documentation",
+      "AI-assisted Development",
     ],
   },
   {
-    command: "ls principles/",
-    output: [
-      "accessible-by-default.md",
-      "clean-over-clever.md",
-      "measure-then-optimise.md",
-    ],
+    command: "ls projects/",
+    output: ["ship-routing-optimizer/", "mind-nurture/", "custom-linux-shell/"],
   },
-  { command: "echo $CONTACT", output: ["hello@mayida.dev"] },
+  {
+    command: "echo $CONTACT",
+    output: ["Email: mayida1329@gmail.com", "Number: +91-7006093452"],
+  },
 ];
 
 /**

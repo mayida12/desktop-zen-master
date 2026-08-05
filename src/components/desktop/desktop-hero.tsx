@@ -38,7 +38,7 @@ export function DesktopHero() {
 
       <div className="mt-8 max-w-3xl">
         <h2 className="font-display text-[42px] font-semibold leading-[1.1] tracking-[-0.04em] text-[#1D1D1F] sm:text-[36px]">
-          A frontend engineer.
+          A software engineer.
         </h2>
 
         <p className="mt-6 max-w-xl text-[20px] leading-[1.6] font-semibold tracking-[-0.01em] text-[#6E6E73]">

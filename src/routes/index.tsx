@@ -15,13 +15,13 @@ import { AnimatePresence, motion } from "motion/react";
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "Mayida — Frontend Engineer" },
+      { title: "Mayida — Software Engineer" },
       {
         name: "description",
         content:
           "A desktop-style portfolio: browse Mayida's projects in a Finder window built with React, Tailwind and Motion.",
       },
-      { property: "og:title", content: "Mayida — Frontend Engineer" },
+      { property: "og:title", content: "Mayida — Software Engineer" },
       {
         property: "og:description",
         content:
@@ -113,16 +113,20 @@ function Desktop() {
 
       <Dock />
 
-      <footer className="fixed inset-x-0 bottom-0 px-4 py-3 font-mono text-[11px] text-muted-foreground lg:px-10">
-        <a href="mailto:hello@mayida.dev" className="hover:text-foreground">
+      <footer className="fixed inset-x-0 bottom-0 px-4 py-3 font-display text-[11px] text-black lg:px-10">
+        <a href="tel:+91-7006093452" className="hover:text-pink-400">
+          Phone
+        </a>
+        <span aria-hidden> · </span>
+        <a href="mailto:mayida1329@gmail.com" className="hover:text-pink-400">
           Email
         </a>
         <span aria-hidden> · </span>
-        <a href="https://github.com" className="hover:text-foreground">
+        <a href="https://github.com/mayida12/" className="hover:text-pink-400">
           GitHub
         </a>
         <span aria-hidden> · </span>
-        <a href="https://linkedin.com" className="hover:text-foreground">
+        <a href="https://www.linkedin.com/in/mayida/" className="hover:text-pink-400">
           LinkedIn
         </a>
       </footer>

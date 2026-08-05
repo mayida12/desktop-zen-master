@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ChevronLeft, Folder, Home, LayoutGrid, List, Search } from "lucide-react";
+import { ChevronLeft, Home, LayoutGrid, List, Search } from "lucide-react";
 import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { WindowFrame } from "./window-frame";
@@ -24,10 +24,7 @@ export function FinderWindow() {
     );
   }, [query]);
 
-  const openProject = useMemo(
-    () => projects.find((p) => p.id === openId) ?? null,
-    [openId],
-  );
+  const openProject = useMemo(() => projects.find((p) => p.id === openId) ?? null, [openId]);
 
   const open = (id: string) => {
     setSelected(id);
@@ -140,12 +137,14 @@ export function FinderWindow() {
                       selected === p.id ? "bg-primary/15" : "hover:bg-secondary/70",
                     )}
                   >
-                    <Folder
-                      className={cn(
-                        "size-9",
-                        selected === p.id ? "text-primary" : "text-primary/80",
-                      )}
+                    <img
+                      src="/icons/folder.png"
+                      alt=""
                       aria-hidden
+                      className={cn(
+                        "h-10 w-10 object-contain transition-transform",
+                        selected === p.id && "scale-105",
+                      )}
                     />
                     <span className="line-clamp-2 text-xs text-foreground">{p.name}</span>
                   </button>
@@ -174,7 +173,12 @@ export function FinderWindow() {
                     )}
                   >
                     <td className="flex items-center gap-2 py-2">
-                      <Folder className="size-4 text-primary/80" aria-hidden />
+                      <img
+                        src="/icons/folder.png"
+                        alt=""
+                        aria-hidden
+                        className="h-5 w-5 object-contain"
+                      />
                       {p.name}
                     </td>
                     <td className="hidden py-2 text-muted-foreground sm:table-cell">{p.kind}</td>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Mail, Search } from "lucide-react";
+import { Github, Linkedin, Mail, Phone } from "lucide-react";
 import { useWindowManager } from "./window-manager";
 import { Icon } from "@iconify/react";
 
@@ -10,6 +10,11 @@ const appLabels = {
 } as const;
 
 const links = [
+  {
+    label: "Phone",
+    href: "tel:+91-7006093452",
+    icon: Phone,
+  },
   {
     label: "Email",
     href: "mailto:mayida1329@gmail.com",

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useWindowManager } from "./window-manager";
 
-export type DockApp = "terminal" | "resume" | "finder";
+export type DockApp = "terminal" | "resume" | "finder" | "experience";
 
 const apps = [
   {
@@ -12,7 +12,7 @@ const apps = [
   {
     id: "resume",
     label: "Resume",
-    image: "/icons/resume.png",
+    image: "/icons/folder.png",
   },
   {
     id: "finder",

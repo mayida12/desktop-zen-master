@@ -31,7 +31,7 @@ export function WindowFrame({ title, toolbar, status, children }: WindowFramePro
       transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
       onPointerDown={controls?.focus}
       className={cn(
-        "flex w-full flex-col overflow-hidden rounded-xl border border-border-strong bg-surface/80 backdrop-blur-xl",
+        "flex w-full flex-col overflow-hidden rounded-xl border border-border-strong bg-black/90 backdrop-blur-xl",
         maximized ? "h-full" : "h-[min(70vh,640px)]",
         focused ? "shadow-[var(--shadow-lift)]" : "shadow-lg opacity-95",
       )}
