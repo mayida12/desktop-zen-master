@@ -35,12 +35,11 @@ export function Dock() {
                 : `Focus ${label}`;
 
           return (
-            <li key={id} className="relative">
+            <li key={id} className="group relative">
               <button
                 type="button"
                 onClick={() => toggleFromDock(id)}
                 aria-label={title}
-                title={title}
                 aria-pressed={state.open}
                 className={cn(
                   "grid size-11 place-items-center rounded-xl border border-border/60 bg-secondary/60 text-muted-foreground transition-all",
@@ -52,6 +51,15 @@ export function Dock() {
               >
                 <Icon className="size-5" aria-hidden />
               </button>
+
+              {/* macOS-style tooltip to the left of the dock */}
+              <span
+                role="tooltip"
+                className="pointer-events-none absolute right-[calc(100%+0.75rem)] top-1/2 z-50 -translate-y-1/2 translate-x-1 whitespace-nowrap rounded-md border border-border bg-surface/95 px-2 py-1 font-mono text-[11px] text-foreground opacity-0 shadow-lg backdrop-blur-xl transition-all duration-150 group-hover:translate-x-0 group-hover:opacity-100 group-focus-within:translate-x-0 group-focus-within:opacity-100"
+              >
+                {title}
+              </span>
+
               {state.open && (
                 <span
                   className={cn(
