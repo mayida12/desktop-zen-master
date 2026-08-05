@@ -3,6 +3,8 @@ export type Project = {
   name: string;
   kind: string;
   stack: string[];
+  /** One-line summary shown in the projects section. */
+  description?: string;
   size: string;
   modified: string;
   url?: string;
@@ -15,6 +17,8 @@ export type Project = {
 export const projects: Project[] = [
   {
     id: "aurora-ui",
+    description:
+      "A themeable component library with OKLCH tokens, keyboard-first primitives and zero runtime CSS.",
     name: "Aurora UI",
     kind: "Design system",
     stack: ["React", "Tailwind", "Radix"],
@@ -23,6 +27,8 @@ export const projects: Project[] = [
   },
   {
     id: "ledgerly",
+    description:
+      "Double-entry bookkeeping for freelancers — invoices, reconciliation and tax-ready exports.",
     name: "Ledgerly",
     kind: "Web app",
     stack: ["React", "TypeScript", "Postgres"],
@@ -31,6 +37,8 @@ export const projects: Project[] = [
   },
   {
     id: "motion-lab",
+    description:
+      "A sandbox of scroll, gesture and layout animation studies, each one deployable on its own.",
     name: "Motion Lab",
     kind: "Playground",
     stack: ["Framer Motion", "Vite"],
@@ -39,6 +47,8 @@ export const projects: Project[] = [
   },
   {
     id: "quietfeed",
+    description:
+      "An offline-first RSS reader that stays readable: no infinite scroll, no algorithmic ranking.",
     name: "Quietfeed",
     kind: "Reader",
     stack: ["React", "RSS", "IndexedDB"],
@@ -47,6 +57,8 @@ export const projects: Project[] = [
   },
   {
     id: "typeset",
+    description:
+      "A CLI that turns Markdown into print-quality typeset PDFs with proper hyphenation.",
     name: "Typeset",
     kind: "CLI",
     stack: ["Node", "TypeScript"],
@@ -55,6 +67,8 @@ export const projects: Project[] = [
   },
   {
     id: "shiptrack",
+    description:
+      "Realtime fleet dashboard streaming thousands of events per minute without dropping frames.",
     name: "Shiptrack",
     kind: "Dashboard",
     stack: ["React", "Charts", "Realtime"],
@@ -63,6 +77,8 @@ export const projects: Project[] = [
   },
   {
     id: "notekit",
+    description:
+      "A block-based note editor with slash commands, backlinks and local-first sync.",
     name: "Notekit",
     kind: "Editor",
     stack: ["React", "Tiptap"],
@@ -71,6 +87,8 @@ export const projects: Project[] = [
   },
   {
     id: "palette",
+    description:
+      "Generates accessible colour scales in OKLCH and previews them on real UI at a glance.",
     name: "Palette",
     kind: "Tool",
     stack: ["OKLCH", "Canvas"],

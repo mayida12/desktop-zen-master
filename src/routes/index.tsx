@@ -5,6 +5,7 @@ import { DesktopHero } from "@/components/desktop/desktop-hero";
 import { FinderWindow } from "@/components/desktop/finder-window";
 import { TerminalWindow } from "@/components/desktop/terminal-window";
 import { ResumeWindow } from "@/components/desktop/resume-window";
+import { Projects } from "@/components/sections/projects";
 import {
   WindowHost,
   WindowManagerProvider,
@@ -99,7 +100,7 @@ function Desktop() {
 
       <Dock />
 
-      <footer className="fixed inset-x-0 bottom-0 px-4 py-3 font-mono text-[11px] text-muted-foreground lg:px-10">
+      <footer className="absolute inset-x-0 bottom-0 px-4 py-3 font-mono text-[11px] text-muted-foreground lg:px-10">
         <a href="mailto:hello@mayida.dev" className="hover:text-foreground">
           Email
         </a>
@@ -120,6 +121,7 @@ function Index() {
   return (
     <WindowManagerProvider>
       <Desktop />
+      <Projects />
     </WindowManagerProvider>
   );
 }
