@@ -77,19 +77,19 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Mayida — Frontend Developer" },
+      { title: "Mayida | Software Developer" },
       {
         name: "description",
         content:
-          "Portfolio of Mayida, a frontend developer building fast, considered interfaces for the web.",
+          "Portfolio of Mayida, a software developer building fast, considered interfaces for the web.",
       },
       { name: "author", content: "Mayida" },
       { property: "og:site_name", content: "Mayida" },
-      { property: "og:title", content: "Mayida — Frontend Developer" },
+      { property: "og:title", content: "Mayida | Software Developer" },
       {
         property: "og:description",
         content:
-          "Portfolio of Mayida, a frontend developer building fast, considered interfaces for the web.",
+          "Portfolio of Mayida, a software developer building fast, considered interfaces for the web.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -105,7 +105,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
         rel: "stylesheet",
         href: "https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap",
       },
-      { rel: "icon", href: "/favicon.ico", type: "image/x-icon" },
+      { rel: "icon", href: "/girl.png", type: "image/png" },
     ],
   }),
 
