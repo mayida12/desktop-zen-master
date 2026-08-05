@@ -58,8 +58,12 @@ function WindowStage() {
           return (
             <motion.div
               key={id}
-              className="absolute inset-0"
-              style={{ zIndex: state.z }}
+              className={
+                state.maximized
+                  ? "fixed bottom-10 left-3 right-20 top-12 z-30"
+                  : "absolute inset-0"
+              }
+              style={{ zIndex: state.maximized ? 30 + state.z : state.z }}
               animate={{
                 x: state.maximized ? 0 : state.x,
                 y: state.maximized ? 0 : state.y,
