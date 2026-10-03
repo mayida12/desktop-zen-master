@@ -1,13 +1,16 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, Home, LayoutGrid, List, Search } from "lucide-react";
 import { projects } from "@/data/projects";
 import { cn } from "@/lib/utils";
 import { WindowFrame } from "./window-frame";
 import { ProjectDetail } from "./project-detail";
+import { useWindowControls, useWindowManager } from "./window-manager";
 
 type ViewMode = "grid" | "list";
 
-export function FinderWindow() {
+export function ProjectsWindow() {
+  const controls = useWindowControls();
+  const { recordRecent, requestedProject } = useWindowManager();
   const [query, setQuery] = useState("");
   const [view, setView] = useState<ViewMode>("grid");
   const [selected, setSelected] = useState<string | null>(null);
@@ -26,9 +29,16 @@ export function FinderWindow() {
 
   const openProject = useMemo(() => projects.find((p) => p.id === openId) ?? null, [openId]);
 
+  useEffect(() => {
+    if (!requestedProject) return;
+    setSelected(requestedProject.id);
+    setOpenId(requestedProject.id);
+  }, [requestedProject]);
+
   const open = (id: string) => {
     setSelected(id);
     setOpenId(id);
+    recordRecent({ kind: "project", id });
   };
 
   return (
@@ -126,7 +136,9 @@ export function FinderWindow() {
                 <li key={p.id}>
                   <button
                     type="button"
-                    onClick={() => setSelected(p.id)}
+                    onClick={() =>
+                      controls?.presentation === "desktop" ? setSelected(p.id) : open(p.id)
+                    }
                     onDoubleClick={() => open(p.id)}
                     onKeyDown={(e) => {
                       if (e.key === "Enter") open(p.id);
@@ -165,7 +177,9 @@ export function FinderWindow() {
                 {visible.map((p) => (
                   <tr
                     key={p.id}
-                    onClick={() => setSelected(p.id)}
+                    onClick={() =>
+                      controls?.presentation === "desktop" ? setSelected(p.id) : open(p.id)
+                    }
                     onDoubleClick={() => open(p.id)}
                     className={cn(
                       "cursor-default border-b border-border/60 transition-colors",

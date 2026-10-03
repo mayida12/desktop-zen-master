@@ -1,35 +1,13 @@
 import { useEffect, useState } from "react";
-import { Github, Linkedin, Mail, Phone } from "lucide-react";
-import { useWindowManager } from "./window-manager";
+import { BatteryFull, Search, Wifi } from "lucide-react";
 import { Icon } from "@iconify/react";
-
-const appLabels = {
-  finder: "Finder",
-  terminal: "Terminal",
-  resume: "Resume",
-} as const;
+import { Spotlight } from "./spotlight";
 
 const links = [
-  {
-    label: "Phone",
-    href: "tel:+91-7006093452",
-    icon: Phone,
-  },
-  {
-    label: "Email",
-    href: "mailto:mayida1329@gmail.com",
-    icon: Mail,
-  },
-  {
-    label: "GitHub",
-    href: "https://github.com/mayida12/",
-    icon: Github,
-  },
-  {
-    label: "LinkedIn",
-    href: "https://www.linkedin.com/in/mayida/",
-    icon: Linkedin,
-  },
+  { label: "Phone", href: "tel:+91-7006093452" },
+  { label: "Email", href: "mailto:mayida1329@gmail.com" },
+  { label: "GitHub", href: "https://github.com/mayida12/" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/mayida/" },
 ];
 
 function useClock() {
@@ -37,164 +15,91 @@ function useClock() {
 
   useEffect(() => {
     setNow(new Date());
-
-    const id = setInterval(() => {
-      setNow(new Date());
-    }, 30000);
-
+    const id = setInterval(() => setNow(new Date()), 30000);
     return () => clearInterval(id);
   }, []);
 
   return now;
 }
 
+function formatDateTime(now: Date | null) {
+  if (!now) return "";
+  const weekday = now.toLocaleDateString("en-GB", { weekday: "short" });
+  const day = now.toLocaleDateString("en-GB", { day: "2-digit" });
+  const month = now.toLocaleDateString("en-GB", { month: "short" });
+  const time = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+  return `${weekday} ${day} ${month} ${time}`;
+}
+
 export function MenuBar() {
   const now = useClock();
-  const { focused } = useWindowManager();
+  const [spotlightOpen, setSpotlightOpen] = useState(false);
 
-  const activeApp = focused ? appLabels[focused] : "Mayida";
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.code === "Space") {
+        event.preventDefault();
+        setSpotlightOpen(true);
+      }
+      if (event.key === "Escape") setSpotlightOpen(false);
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
 
   return (
-    <header
-      className="
-        fixed
-        inset-x-0
-        top-0
-        z-50
-        h-11
-
-        border-b
-        border-white/40
-
-        bg-white/100
-        backdrop-blur-3xl
-
-        shadow-[0_8px_30px_rgba(170,180,220,0.08)]
-      "
-    >
-      <div className="flex h-full items-center justify-between px-6">
-        {/* Left */}
-        <div className="flex items-center gap-3">
-          <Icon icon="mdi:apple" className="h-5 w-5 text-[#1D1D1F]" />
-
-          <span className="text-sm font-semibold tracking-tight text-[#1D1D1F]">{activeApp}</span>
-        </div>
-
-        {/* Center */}
-        <div suppressHydrationWarning className="text-[13px] font-medium text-[#6E6E73]">
-          {now
-            ? now.toLocaleString("en-GB", {
-                weekday: "short",
-                day: "2-digit",
-                month: "short",
-                hour: "2-digit",
-                minute: "2-digit",
-              })
-            : ""}
-        </div>
-
-        {/* Right */}
-        <nav className="flex items-center gap-2">
-          {/* Search */}
-          <div className="group relative">
-            <button
-              className="
-                grid
-                h-8
-                w-8
-                place-items-center
-                rounded-full
-                transition-all
-                duration-200
-                hover:bg-white/60
-              "
-            ></button>
-
-            <span
-              className="
-                pointer-events-none
-                absolute
-                left-1/2
-                top-[calc(100%+10px)]
-                -translate-x-1/2
-
-                whitespace-nowrap
-                rounded-lg
-                bg-[#2C2C2E]
-                px-2.5
-                py-1
-
-                text-[11px]
-                font-medium
-                text-white
-
-                opacity-0
-                transition-all
-                duration-150
-
-                translate-y-1
-                group-hover:translate-y-0
-                group-hover:opacity-100
-              "
-            >
-              Search
-            </span>
-          </div>
-
-          {links.map(({ label, href, icon: Icon }) => (
-            <div key={label} className="group relative">
-              <a
-                href={href}
-                target={href.startsWith("http") ? "_blank" : undefined}
-                rel="noreferrer"
-                aria-label={label}
-                className="
-                  grid
-                  h-8
-                  w-8
-                  place-items-center
-                  rounded-full
-                  transition-all
-                  duration-200
-                  hover:bg-white/60
-                "
-              >
-                <Icon className="h-4 w-4 text-[#5F6368]" />
-              </a>
-
-              <span
-                className="
-                  pointer-events-none
-                  absolute
-                  left-1/2
-                  top-[calc(100%+10px)]
-                  -translate-x-1/2
-
-                  whitespace-nowrap
-                  rounded-lg
-                  bg-[#2C2C2E]
-                  px-2.5
-                  py-1
-
-                  text-[11px]
-                  font-medium
-                  text-white
-
-                  opacity-0
-                  transition-all
-                  duration-150
-
-                  translate-y-1
-                  group-hover:translate-y-0
-                  group-hover:opacity-100
-                "
-              >
-                {label}
-              </span>
+    <>
+      <header className="fixed inset-x-0 top-0 z-50 h-11 border-b border-black/5 bg-white/90 shadow-[0_8px_30px_rgba(170,180,220,0.08)] backdrop-blur-3xl">
+        <div className="flex h-full items-center justify-between gap-2 px-3 sm:px-5">
+          <nav className="flex h-full min-w-0 items-center text-[#1d1d1f]">
+            <div className="flex h-full shrink-0 items-center gap-2 px-1.5 sm:gap-3">
+              <Icon icon="mdi:apple" className="size-5" />
+              <span className="text-sm font-semibold">Mayida</span>
             </div>
-          ))}
-        </nav>
-      </div>
-    </header>
+
+            <div className="hidden h-full items-center md:flex">
+              {links.map(({ label, href }) => (
+                <a
+                  key={label}
+                  href={href}
+                  target={href.startsWith("http") ? "_blank" : undefined}
+                  rel="noreferrer"
+                  className="flex h-full items-center rounded px-2 text-[13px] font-normal text-[#1d1d1f] transition-colors hover:bg-black/5"
+                >
+                  {label}
+                </a>
+              ))}
+            </div>
+          </nav>
+
+          <div className="flex shrink-0 items-center gap-1 text-[#1d1d1f] sm:gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSpotlightOpen(true)}
+              aria-label="Open Spotlight Search"
+              title="Spotlight Search"
+              className="grid size-8 place-items-center rounded transition-colors hover:bg-black/5"
+            >
+              <Search className="size-[17px]" aria-hidden />
+            </button>
+            <Wifi className="hidden size-[18px] sm:block" aria-label="Wi-Fi" />
+            <span className="hidden items-center gap-1 text-xs font-medium sm:flex">
+              <span>100%</span>
+              <BatteryFull className="size-5" aria-hidden />
+            </span>
+            <time
+              suppressHydrationWarning
+              dateTime={now?.toISOString()}
+              className="whitespace-nowrap text-[12px] font-medium text-[#3a3a3c] sm:text-[13px]"
+            >
+              {formatDateTime(now)}
+            </time>
+          </div>
+        </div>
+      </header>
+
+      <Spotlight open={spotlightOpen} onClose={() => setSpotlightOpen(false)} />
+    </>
   );
 }

@@ -1,7 +1,7 @@
 import { cn } from "@/lib/utils";
 import { useWindowManager } from "./window-manager";
 
-export type DockApp = "terminal" | "resume" | "finder" | "experience";
+export type DockApp = "terminal" | "resume" | "projects" | "finder";
 
 const apps = [
   {
@@ -12,6 +12,11 @@ const apps = [
   {
     id: "resume",
     label: "Resume",
+    image: "/icons/document.png",
+  },
+  {
+    id: "projects",
+    label: "Projects",
     image: "/icons/folder.png",
   },
   {
@@ -29,24 +34,34 @@ export function Dock() {
       aria-label="Applications"
       className="
         fixed
-        right-6
-        top-1/2
+        bottom-4
+        left-1/2
         z-40
-        -translate-y-1/2
+        -translate-x-1/2
 
-        rounded-[34px]
+        rounded-2xl
         border
         border-white/40
 
         bg-white
-        px-3
-        py-4
+        px-4
+        py-3
 
         backdrop-blur-3xl
         shadow-[0_20px_60px_rgba(150,170,220,0.18)]
+
+        lg:right-6
+        lg:top-1/2
+        lg:bottom-auto
+        lg:left-auto
+        lg:-translate-y-1/2
+        lg:translate-x-0
+        lg:rounded-[34px]
+        lg:px-3
+        lg:py-4
       "
     >
-      <ul className="flex flex-col gap-4">
+      <ul className="flex items-center gap-3.5 lg:flex-col lg:gap-4">
         {apps.map(({ id, label, image }) => {
           const state = windows[id];
           const isActive = focused === id;
@@ -67,7 +82,7 @@ export function Dock() {
                 aria-label={title}
                 aria-pressed={state.open}
                 className={cn(
-                  "relative transition-all duration-300",
+                  "relative grid size-14 shrink-0 place-items-center transition-all duration-300",
                   "hover:scale-110 active:scale-95",
                   state.minimized && "opacity-50",
                 )}
@@ -77,7 +92,7 @@ export function Dock() {
                   alt={label}
                   draggable={false}
                   className={cn(
-                    "h-14 w-14 object-contain select-none transition-transform duration-300",
+                    "size-full object-contain select-none transition-transform duration-300",
                     isActive && "scale-110",
                   )}
                 />
@@ -89,9 +104,9 @@ export function Dock() {
                 className="
                   pointer-events-none
                   absolute
-                  right-[calc(100%+14px)]
-                  top-1/2
-                  -translate-y-1/2
+                  bottom-[calc(100%+12px)]
+                  left-1/2
+                  -translate-x-1/2
 
                   whitespace-nowrap
                   rounded-xl
@@ -114,6 +129,14 @@ export function Dock() {
                   translate-x-2
                   group-hover:translate-x-0
                   group-hover:opacity-100
+
+                  lg:right-[calc(100%+14px)]
+                  lg:top-1/2
+                  lg:bottom-auto
+                  lg:left-auto
+                  lg:-translate-y-1/2
+                  lg:translate-x-2
+                  lg:group-hover:translate-x-0
                 "
               >
                 {title}
@@ -122,7 +145,7 @@ export function Dock() {
               {state.open && (
                 <span
                   className={cn(
-                    "absolute -right-2 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full",
+                    "absolute -right-1 -top-1 h-2 w-2 rounded-full lg:-right-2 lg:top-1/2 lg:-translate-y-1/2",
                     state.minimized
                       ? "bg-gray-300"
                       : "bg-[#FF5A8A] shadow-[0_0_12px_rgba(255,90,138,.45)]",
