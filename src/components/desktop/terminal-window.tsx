@@ -13,13 +13,14 @@ const session: Line[] = [
   {
     command: "cat skills.txt",
     output: [
-      "Languages: C++, Python, JavaScript, TypeScript, SQL",
+      "Languages: Python, JavaScript, SQL",
       "CS: Data Structures & Algorithms, OOPs, Operating Systems",
       "DBMS, Computer Networks",
-      "Frontend: React.js, Next.js, HTML5, CSS3",
+      "Frontend: React.js, HTML5, CSS3",
       "Tailwind CSS, Bootstrap, Redux.js",
-      "Leaflet, Three.js",
-      "Databases: MySQL, MongoDB",
+      "Redux Toolkit, React Router, Leaflet, Three.js",
+      "Backend: Flask, SQLAlchemy, REST APIs, Webhooks",
+      "Databases: MySQL, MongoDB, Supabase, PostreSQL, BigData",
       "Tools: Git, GitHub, Bitbucket, Linux",
       "Jenkins, Postman, Jira",
       "Software Engineering: REST APIs, Agile (Scrum)",
